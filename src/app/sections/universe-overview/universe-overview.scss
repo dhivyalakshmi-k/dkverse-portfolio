@@ -1,0 +1,97 @@
+@use 'tokens' as *;
+@use 'mixins' as *;
+
+:host { display: block; }
+
+.section-header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: $space-4;
+  max-width: 44rem;
+  margin-bottom: clamp($space-10, 5vw, $space-16);
+}
+
+.section-header__subtitle {
+  font-size: var(--dk-text-lg);
+  line-height: $line-height-relaxed;
+}
+
+.worlds-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-5;
+
+  @include respond-above(sm) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @include respond-above(lg) { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: $space-6; }
+}
+
+.world-card {
+  --accent: #{$color-electric-violet};
+  display: flex;
+  flex-direction: column;
+  gap: $space-6;
+  min-height: 14rem;
+  @include hover-lift(-3px);
+
+  &[data-accent='blue'] { --accent: #{$color-neon-blue}; }
+  &[data-accent='lavender'] { --accent: #{$color-soft-lavender}; }
+  &[data-accent='cyan'] { --accent: #67e8f9; }
+  &[data-accent='indigo'] { --accent: #818cf8; }
+  &[data-accent='starlight'] { --accent: #{$color-starlight}; }
+
+  &:hover {
+    border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+    box-shadow: var(--dk-shadow-glass), 0 0 28px color-mix(in srgb, var(--accent) 16%, transparent);
+  }
+}
+
+.world-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.world-card__index {
+  color: var(--accent);
+  font: $font-weight-medium var(--dk-text-xs) / 1 var(--dk-font-mono);
+  letter-spacing: $letter-spacing-widest;
+}
+
+.world-card__emblem {
+  @include flex-center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: $space-2;
+  border-radius: var(--dk-radius-md);
+  border: 1px solid color-mix(in srgb, var(--accent) 32%, transparent);
+  background-color: color-mix(in srgb, var(--accent) 10%, transparent);
+  color: var(--accent);
+
+  svg { width: 100%; height: 100%; }
+}
+
+.world-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+  margin-top: auto;
+}
+
+.world-card__subtitle {
+  color: var(--dk-text-muted);
+  font: $font-weight-regular var(--dk-text-xs) / 1 var(--dk-font-mono);
+  letter-spacing: $letter-spacing-wider;
+  text-transform: uppercase;
+}
+
+.world-card__title {
+  font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+  font-weight: $font-weight-semibold;
+}
+
+.world-card__description {
+  color: var(--dk-text-secondary);
+  font-size: var(--dk-text-sm);
+  line-height: $line-height-relaxed;
+}

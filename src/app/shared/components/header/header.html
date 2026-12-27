@@ -1,0 +1,138 @@
+<header class="site-header" [class.is-scrolled]="isScrolled()">
+  <div class="dk-container site-header__inner">
+    <a
+      class="site-header__brand"
+      href="#top"
+      aria-label="DKVERSE — Back to top"
+      (click)="navigateTo($event, 'top')"
+    >
+      <span class="site-header__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="12" cy="12" r="9" stroke="url(#dk-mark-grad)" stroke-width="1.5" />
+          <ellipse
+            cx="12"
+            cy="12"
+            rx="10.5"
+            ry="4"
+            transform="rotate(-24 12 12)"
+            stroke="url(#dk-mark-grad)"
+            stroke-width="1.25"
+            opacity="0.85"
+          />
+          <circle cx="12" cy="12" r="2.2" fill="#F8FAFC" />
+          <defs>
+            <linearGradient id="dk-mark-grad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#8B5CF6" />
+              <stop offset="1" stop-color="#38BDF8" />
+            </linearGradient>
+          </defs>
+        </svg>
+      </span>
+      <span class="site-header__wordmark">DKVERSE</span>
+    </a>
+
+    <nav class="site-header__nav" aria-label="Primary navigation">
+      <ul class="site-header__list">
+        @for (link of navLinks; track link.targetId) {
+          <li>
+            <a
+              class="dk-nav-link site-header__link"
+              [href]="'#' + link.targetId"
+              (click)="navigateTo($event, link.targetId)"
+            >
+              {{ link.label }}
+            </a>
+          </li>
+        }
+      </ul>
+    </nav>
+
+    <div class="site-header__actions">
+      <button
+        type="button"
+        class="dk-btn dk-btn--glass dk-btn--sm site-header__resume"
+        [attr.aria-expanded]="showResumeNotice()"
+        aria-controls="resume-status-notice"
+        (click)="toggleResumeNotice()"
+      >
+        <span>Resume</span>
+        <span class="site-header__resume-dot" aria-hidden="true"></span>
+      </button>
+
+      <button
+        type="button"
+        class="site-header__toggle"
+        [attr.aria-expanded]="isMenuOpen()"
+        aria-controls="mobile-navigation"
+        [attr.aria-label]="isMenuOpen() ? 'Close navigation menu' : 'Open navigation menu'"
+        (click)="toggleMenu()"
+      >
+        <span class="site-header__toggle-line" [class.is-open]="isMenuOpen()"></span>
+        <span class="site-header__toggle-line" [class.is-open]="isMenuOpen()"></span>
+      </button>
+    </div>
+  </div>
+
+  @if (showResumeNotice()) {
+    <div id="resume-status-notice" class="dk-container site-header__notice-wrap" role="status">
+      <div class="dk-glass-panel site-header__notice">
+        <p class="site-header__notice-text">
+          <span class="site-header__notice-label">Resume pending:</span>
+          The downloadable PDF has not been added to the repository yet. You can review my
+          experience on
+          <a
+            class="site-header__notice-link"
+            [href]="linkedInUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            LinkedIn
+          </a>
+          in the meantime.
+        </p>
+        <button
+          type="button"
+          class="site-header__notice-close"
+          aria-label="Dismiss resume notice"
+          (click)="dismissResumeNotice()"
+        >
+          Close
+        </button>
+      </div>
+    </div>
+  }
+
+  <nav
+    id="mobile-navigation"
+    class="site-header__mobile-nav"
+    [class.is-open]="isMenuOpen()"
+    aria-label="Mobile navigation"
+    [attr.aria-hidden]="!isMenuOpen()"
+  >
+    <div class="dk-container site-header__mobile-inner">
+      <ul class="site-header__mobile-list">
+        @for (link of navLinks; track link.targetId) {
+          <li>
+            <a
+              class="site-header__mobile-link"
+              [href]="'#' + link.targetId"
+              [attr.tabindex]="isMenuOpen() ? 0 : -1"
+              (click)="navigateTo($event, link.targetId)"
+            >
+              {{ link.label }}
+            </a>
+          </li>
+        }
+      </ul>
+
+      <button
+        type="button"
+        class="dk-btn dk-btn--primary site-header__mobile-resume"
+        [attr.tabindex]="isMenuOpen() ? 0 : -1"
+        (click)="toggleResumeNotice()"
+      >
+        Resume (Coming Soon)
+      </button>
+    </div>
+  </nav>
+</header>

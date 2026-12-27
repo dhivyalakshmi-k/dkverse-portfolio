@@ -1,0 +1,30 @@
+<section id="about" class="dk-section section-surface" aria-labelledby="about-title">
+  <div class="dk-container split-grid">
+    <div class="dk-stack">
+      <p class="dk-section-label">01 // Origin</p>
+      <h2 id="about-title" class="text-heading">
+        Bridging Design Thinking &amp; Front-End Engineering
+      </h2>
+      <p class="text-body-lg text-muted">
+        I'm a UI/UX Designer and Front-End Developer with 3+ years of professional experience
+        building digital products in LegalTech and HealthTech.
+      </p>
+      <p class="text-body text-subtle">
+        I enjoy transforming complex requirements into intuitive user experiences and translating
+        thoughtful designs into responsive, functional interfaces.
+      </p>
+    </div>
+
+    <div class="dk-glass-panel">
+      <p class="text-mono card-kicker">Core Focus</p>
+      <ul class="clean-list">
+        @for (item of aboutHighlights; track item) {
+          <li class="clean-list__item">
+            <span class="clean-list__dot" aria-hidden="true"></span>
+            <span>{{ item }}</span>
+          </li>
+        }
+      </ul>
+    </div>
+  </div>
+</section>

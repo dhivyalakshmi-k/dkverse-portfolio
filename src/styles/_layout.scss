@@ -1,0 +1,100 @@
+// ==========================================================================
+// Layout Primitives & Ambient Atmosphere — DKVERSE
+// ==========================================================================
+@use 'tokens' as *;
+@use 'mixins' as *;
+
+// Responsive Containers
+.dk-container {
+  width: 100%;
+  max-width: var(--dk-container-max);
+  margin-inline: auto;
+  padding-inline: $container-padding-mobile;
+
+  @include respond-above(md) {
+    padding-inline: $container-padding-tablet;
+  }
+
+  @include respond-above(lg) {
+    padding-inline: $container-padding-desktop;
+  }
+}
+
+.dk-container--narrow {
+  max-width: var(--dk-container-narrow);
+}
+
+.dk-container--wide {
+  max-width: var(--dk-container-wide);
+}
+
+// Fluid Section Spacing
+.dk-section {
+  position: relative;
+  width: 100%;
+  padding-block: var(--dk-section-space-md);
+}
+
+.dk-section--compact {
+  padding-block: var(--dk-section-space-sm);
+}
+
+.dk-section--spacious {
+  padding-block: var(--dk-section-space-lg);
+}
+
+// Lightweight Layout Helpers
+.dk-stack {
+  display: flex;
+  flex-direction: column;
+  gap: $space-4;
+}
+
+.dk-cluster {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $space-3;
+}
+
+// Performance-Friendly Ambient Deep-Space Backdrop
+// Restrained atmospheric lighting using pure CSS gradients (no blur filters).
+.dk-ambient-bg {
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip;
+  background:
+    radial-gradient(65% 48% at 50% -6%, rgba($color-electric-violet, 0.16) 0%, transparent 70%),
+    radial-gradient(45% 40% at 84% 18%, rgba($color-neon-blue, 0.08) 0%, transparent 72%),
+    radial-gradient(50% 45% at 15% 88%, rgba($color-cosmic-navy, 0.72) 0%, transparent 75%),
+    var(--dk-bg-primary);
+
+  // Subtle architectural grid fade for cinematic depth
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: var(--dk-z-ambient);
+    pointer-events: none;
+    background-image:
+      linear-gradient(to right, rgba($color-starlight, 0.03) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba($color-starlight, 0.03) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: radial-gradient(ellipse 75% 65% at 50% 45%, #000 15%, transparent 78%);
+    -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 45%, #000 15%, transparent 78%);
+  }
+
+  // Soft horizon vignette to anchor focus toward the center
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: var(--dk-z-ambient);
+    pointer-events: none;
+    background: radial-gradient(
+      ellipse 90% 80% at 50% 50%,
+      transparent 40%,
+      rgba($color-deep-space, 0.72) 100%
+    );
+  }
+}

@@ -1,0 +1,162 @@
+// ==========================================================================
+// Responsive & Reusable Mixins — DKVERSE
+// ==========================================================================
+@use 'tokens' as *;
+
+// Mobile-first breakpoint helpers
+@mixin respond-above($breakpoint) {
+  @if $breakpoint == sm {
+    @media (min-width: $breakpoint-sm) {
+      @content;
+    }
+  } @else if $breakpoint == md {
+    @media (min-width: $breakpoint-md) {
+      @content;
+    }
+  } @else if $breakpoint == lg {
+    @media (min-width: $breakpoint-lg) {
+      @content;
+    }
+  } @else if $breakpoint == xl {
+    @media (min-width: $breakpoint-xl) {
+      @content;
+    }
+  } @else if $breakpoint == 2xl {
+    @media (min-width: $breakpoint-2xl) {
+      @content;
+    }
+  } @else {
+    @error "Unknown breakpoint `#{$breakpoint}`. Expected sm, md, lg, xl, or 2xl.";
+  }
+}
+
+@mixin respond-below($breakpoint) {
+  @if $breakpoint == sm {
+    @media (max-width: ($breakpoint-sm - 1px)) {
+      @content;
+    }
+  } @else if $breakpoint == md {
+    @media (max-width: ($breakpoint-md - 1px)) {
+      @content;
+    }
+  } @else if $breakpoint == lg {
+    @media (max-width: ($breakpoint-lg - 1px)) {
+      @content;
+    }
+  } @else if $breakpoint == xl {
+    @media (max-width: ($breakpoint-xl - 1px)) {
+      @content;
+    }
+  } @else if $breakpoint == 2xl {
+    @media (max-width: ($breakpoint-2xl - 1px)) {
+      @content;
+    }
+  } @else {
+    @error "Unknown breakpoint `#{$breakpoint}`. Expected sm, md, lg, xl, or 2xl.";
+  }
+}
+
+@mixin reduced-motion {
+  @media (prefers-reduced-motion: reduce) {
+    @content;
+  }
+}
+
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin focus-ring($color: var(--dk-focus-color)) {
+  outline: var(--dk-focus-width) solid $color;
+  outline-offset: var(--dk-focus-offset);
+  box-shadow: var(--dk-glow-focus);
+}
+
+// Glassmorphism surface with solid translucent fallback
+@mixin glass-surface(
+  $background: var(--dk-surface-glass),
+  $blur: var(--dk-blur-md),
+  $border: var(--dk-border-glass)
+) {
+  background-color: rgba($color-cosmic-navy, 0.88);
+  border: 1px solid $border;
+  box-shadow: var(--dk-shadow-glass);
+
+  @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+    background-color: $background;
+    -webkit-backdrop-filter: blur($blur);
+    backdrop-filter: blur($blur);
+  }
+}
+
+// Gradient text treatment
+@mixin text-gradient($gradient: var(--dk-gradient-text-accent)) {
+  background-image: $gradient;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+// Subtle GPU-composited hover lift
+@mixin hover-lift($distance: -2px) {
+  transition:
+    transform var(--dk-duration-fast) var(--dk-ease-standard),
+    border-color var(--dk-duration-fast) var(--dk-ease-standard),
+    background-color var(--dk-duration-fast) var(--dk-ease-standard),
+    box-shadow var(--dk-duration-base) var(--dk-ease-standard);
+
+  &:hover:not(:disabled) {
+    transform: translateY($distance);
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(0);
+  }
+
+  @include reduced-motion {
+    transition: none;
+
+    &:hover:not(:disabled),
+    &:active:not(:disabled) {
+      transform: none;
+    }
+  }
+}
+
+// Shared accessible button base
+@mixin button-base {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: $space-2;
+  min-height: 2.75rem;
+  padding: $space-3 $space-6;
+  border: 1px solid transparent;
+  border-radius: var(--dk-radius-full);
+  font-family: var(--dk-font-sans);
+  font-size: var(--dk-text-sm);
+  font-weight: $font-weight-medium;
+  line-height: $line-height-none;
+  letter-spacing: $letter-spacing-wide;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  @include hover-lift(-1px);
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+
+  &:disabled,
+  &[aria-disabled='true'] {
+    background: var(--dk-disabled-bg);
+    border-color: var(--dk-border-subtle);
+    color: var(--dk-disabled-text);
+    box-shadow: none;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+}

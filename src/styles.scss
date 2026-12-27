@@ -1,0 +1,8 @@
+// Global styles entry point — DKVERSE
+@use 'styles/tokens';
+@use 'styles/reset';
+@use 'styles/typography';
+@use 'styles/layout';
+@use 'styles/utilities';
+
+@include tokens.emit-root-tokens;

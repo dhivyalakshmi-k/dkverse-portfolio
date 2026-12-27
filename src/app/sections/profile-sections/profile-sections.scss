@@ -1,0 +1,41 @@
+@use 'tokens' as *;
+@use 'mixins' as *;
+
+:host { display: block; }
+
+.section-surface {
+  background-color: var(--dk-bg-secondary);
+  border-block: 1px solid var(--dk-border-subtle);
+}
+
+.split-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-8;
+  align-items: start;
+
+  @include respond-above(lg) { grid-template-columns: 1.15fr 0.85fr; gap: $space-12; }
+}
+
+.card-kicker { color: var(--dk-text-highlight); margin-bottom: $space-4; }
+
+.clean-list {
+  display: flex;
+  flex-direction: column;
+  gap: $space-3;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--dk-text-secondary);
+  font-size: var(--dk-text-sm);
+}
+
+.clean-list__item { display: flex; align-items: baseline; gap: $space-3; }
+
+.clean-list__dot {
+  width: 0.375rem;
+  height: 0.375rem;
+  flex-shrink: 0;
+  border-radius: var(--dk-radius-full);
+  background: var(--dk-gradient-accent);
+}

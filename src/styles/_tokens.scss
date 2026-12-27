@@ -1,0 +1,411 @@
+// ==========================================================================
+// Design Tokens — DKVERSE Visual Design System
+// ==========================================================================
+// Single source of truth for colors, typography, spacing, layout, motion,
+// surfaces, borders, shadows, glows, and interactive states.
+// ==========================================================================
+
+// --------------------------------------------------------------------------
+// 1. Core Brand Palette
+// --------------------------------------------------------------------------
+$color-deep-space: #080a12;
+$color-cosmic-navy: #141a30;
+$color-electric-violet: #8b5cf6;
+$color-neon-blue: #38bdf8;
+$color-soft-lavender: #c4b5fd;
+$color-starlight: #f8fafc;
+
+// Supporting Atmospheric Neutrals (derived from Deep Space / Cosmic Navy)
+$color-space-950: $color-deep-space;
+$color-space-900: #0c1020;
+$color-space-850: #101528;
+$color-space-800: $color-cosmic-navy;
+$color-space-700: #1c2440;
+$color-space-600: #263152;
+
+// --------------------------------------------------------------------------
+// 2. Semantic Colors
+// --------------------------------------------------------------------------
+// Backgrounds
+$color-bg-primary: $color-deep-space;
+$color-bg-secondary: $color-space-900;
+$color-bg-elevated: $color-cosmic-navy;
+$color-bg-surface-hover: $color-space-700;
+
+// Glass Surfaces
+$color-surface-glass: rgba($color-cosmic-navy, 0.52);
+$color-surface-glass-light: rgba($color-starlight, 0.04);
+$color-surface-glass-strong: rgba($color-cosmic-navy, 0.78);
+$color-surface-glass-hover: rgba($color-space-700, 0.68);
+$color-surface-glass-highlight: rgba($color-starlight, 0.1);
+
+// Text (WCAG AA+ contrast on Deep Space #080A12 and Cosmic Navy #141A30)
+$color-text-primary: $color-starlight;
+$color-text-secondary: #cbd5e1;
+$color-text-muted: #94a3b8;
+$color-text-accent: $color-soft-lavender;
+$color-text-highlight: $color-neon-blue;
+$color-text-inverse: $color-deep-space;
+
+// Accents
+$color-accent-primary: $color-electric-violet;
+$color-accent-primary-hover: #9f7aea;
+$color-accent-primary-active: #7c3aed;
+$color-accent-secondary: $color-neon-blue;
+$color-accent-secondary-hover: #7dd3fc;
+$color-accent-tertiary: $color-soft-lavender;
+
+// Borders
+$color-border-subtle: rgba($color-starlight, 0.08);
+$color-border-default: rgba($color-starlight, 0.14);
+$color-border-strong: rgba($color-starlight, 0.24);
+$color-border-glass: rgba($color-soft-lavender, 0.18);
+$color-border-violet: rgba($color-electric-violet, 0.45);
+$color-border-blue: rgba($color-neon-blue, 0.45);
+
+// Interactive & Focus States
+$color-interactive-hover: rgba($color-soft-lavender, 0.1);
+$color-interactive-active: rgba($color-electric-violet, 0.18);
+$color-interactive-disabled-bg: rgba($color-starlight, 0.06);
+$color-interactive-disabled-text: rgba($color-starlight, 0.36);
+
+$color-focus-ring: $color-neon-blue;
+$color-focus-width: 2px;
+$color-focus-offset: 3px;
+
+// --------------------------------------------------------------------------
+// 3. Gradients (Restrained & Cinematic)
+// --------------------------------------------------------------------------
+$gradient-accent: linear-gradient(135deg, $color-electric-violet 0%, $color-neon-blue 100%);
+$gradient-accent-soft: linear-gradient(
+  135deg,
+  rgba($color-electric-violet, 0.22) 0%,
+  rgba($color-neon-blue, 0.16) 100%
+);
+$gradient-text-display: linear-gradient(
+  180deg,
+  $color-starlight 0%,
+  $color-starlight 45%,
+  $color-soft-lavender 100%
+);
+$gradient-text-accent: linear-gradient(
+  120deg,
+  $color-starlight 10%,
+  $color-soft-lavender 55%,
+  $color-neon-blue 100%
+);
+$gradient-border-glow: linear-gradient(
+  135deg,
+  rgba($color-electric-violet, 0.55) 0%,
+  rgba($color-soft-lavender, 0.2) 45%,
+  rgba($color-neon-blue, 0.5) 100%
+);
+$gradient-glass-sheen: linear-gradient(
+  180deg,
+  rgba($color-starlight, 0.08) 0%,
+  rgba($color-starlight, 0.01) 100%
+);
+$gradient-ambient-violet: radial-gradient(
+  circle,
+  rgba($color-electric-violet, 0.18) 0%,
+  rgba($color-electric-violet, 0) 68%
+);
+$gradient-ambient-blue: radial-gradient(
+  circle,
+  rgba($color-neon-blue, 0.14) 0%,
+  rgba($color-neon-blue, 0) 70%
+);
+
+// --------------------------------------------------------------------------
+// 4. Elevation, Shadows & Glow Effects
+// --------------------------------------------------------------------------
+$shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.28);
+$shadow-md: 0 10px 30px rgba(0, 0, 0, 0.36);
+$shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.48);
+$shadow-glass:
+  0 16px 40px rgba(0, 0, 0, 0.42),
+  inset 0 1px 0 rgba($color-starlight, 0.08);
+
+$glow-violet: 0 0 24px rgba($color-electric-violet, 0.28);
+$glow-violet-strong: 0 0 36px rgba($color-electric-violet, 0.4);
+$glow-blue: 0 0 22px rgba($color-neon-blue, 0.24);
+$glow-subtle:
+  0 0 18px rgba($color-electric-violet, 0.14),
+  0 0 40px rgba($color-neon-blue, 0.08);
+$glow-focus: 0 0 0 4px rgba($color-neon-blue, 0.22);
+
+// Backdrop Blur Scale
+$blur-sm: 8px;
+$blur-md: 16px;
+$blur-lg: 24px;
+
+// --------------------------------------------------------------------------
+// 5. Typography
+// --------------------------------------------------------------------------
+$font-family-display: 'Space Grotesk', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+$font-family-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+  sans-serif;
+$font-family-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+  monospace;
+
+// Responsive fluid type scale
+$font-size-xs: 0.75rem; // 12px
+$font-size-sm: 0.875rem; // 14px
+$font-size-base: 1rem; // 16px
+$font-size-lg: clamp(1rem, 0.94rem + 0.3vw, 1.125rem); // 16–18px
+$font-size-xl: clamp(1.125rem, 1.02rem + 0.5vw, 1.375rem); // 18–22px
+$font-size-2xl: clamp(1.375rem, 1.18rem + 0.95vw, 1.875rem); // 22–30px
+$font-size-3xl: clamp(1.75rem, 1.35rem + 2vw, 2.75rem); // 28–44px
+$font-size-display: clamp(2.75rem, 1.85rem + 4.8vw, 5.75rem); // 44–92px
+$font-size-hero: clamp(3rem, 1.8rem + 6.2vw, 6.75rem); // 48–108px
+
+$line-height-none: 1;
+$line-height-tight: 1.08;
+$line-height-snug: 1.25;
+$line-height-normal: 1.55;
+$line-height-relaxed: 1.7;
+
+$letter-spacing-tighter: -0.04em;
+$letter-spacing-tight: -0.02em;
+$letter-spacing-normal: 0;
+$letter-spacing-wide: 0.04em;
+$letter-spacing-wider: 0.12em;
+$letter-spacing-widest: 0.18em;
+
+$font-weight-regular: 400;
+$font-weight-medium: 500;
+$font-weight-semibold: 600;
+$font-weight-bold: 700;
+
+// --------------------------------------------------------------------------
+// 6. Spacing Scale
+// --------------------------------------------------------------------------
+$space-0: 0;
+$space-1: 0.25rem; // 4px
+$space-2: 0.5rem; // 8px
+$space-3: 0.75rem; // 12px
+$space-4: 1rem; // 16px
+$space-5: 1.25rem; // 20px
+$space-6: 1.5rem; // 24px
+$space-8: 2rem; // 32px
+$space-10: 2.5rem; // 40px
+$space-12: 3rem; // 48px
+$space-16: 4rem; // 64px
+$space-20: 5rem; // 80px
+$space-24: 6rem; // 96px
+$space-32: 8rem; // 128px
+
+// Fluid section spacing
+$section-space-sm: clamp($space-12, 6vw, $space-20);
+$section-space-md: clamp($space-16, 8vw, $space-24);
+$section-space-lg: clamp($space-20, 10vw, $space-32);
+
+// --------------------------------------------------------------------------
+// 7. Layout, Containers & Breakpoints
+// --------------------------------------------------------------------------
+$container-narrow: 840px;
+$container-max-width: 1280px;
+$container-wide: 1440px;
+
+$container-padding-mobile: $space-5;
+$container-padding-tablet: $space-8;
+$container-padding-desktop: $space-12;
+
+// Mobile-first breakpoints
+$breakpoint-sm: 640px; // Large mobile
+$breakpoint-md: 768px; // Tablet
+$breakpoint-lg: 1024px; // Laptop / small desktop
+$breakpoint-xl: 1280px; // Desktop
+$breakpoint-2xl: 1536px; // Wide desktop
+
+// --------------------------------------------------------------------------
+// 8. Border Radii
+// --------------------------------------------------------------------------
+$radius-xs: 0.25rem; // 4px
+$radius-sm: 0.5rem; // 8px
+$radius-md: 0.75rem; // 12px
+$radius-lg: 1rem; // 16px
+$radius-xl: 1.5rem; // 24px
+$radius-2xl: 2rem; // 32px
+$radius-full: 9999px;
+
+// --------------------------------------------------------------------------
+// 9. Z-Index Layers
+// --------------------------------------------------------------------------
+$z-ambient: -1;
+$z-canvas: 0;
+$z-base: 1;
+$z-sticky: 100;
+$z-header: 200;
+$z-overlay: 300;
+$z-modal: 400;
+$z-tooltip: 500;
+
+// --------------------------------------------------------------------------
+// 10. Motion & Easing
+// --------------------------------------------------------------------------
+$duration-instant: 80ms;
+$duration-fast: 160ms;
+$duration-base: 300ms;
+$duration-slow: 600ms;
+$duration-cinematic: 1000ms;
+
+$ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+$ease-expo-out: cubic-bezier(0.16, 1, 0.3, 1);
+$ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+$ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+// --------------------------------------------------------------------------
+// 11. CSS Custom Properties (Runtime Access for Components, Three.js & GSAP)
+// --------------------------------------------------------------------------
+// Wrapped in a mixin so `@use 'tokens'` in component SCSS never duplicates
+// the :root block into component bundles. Emitted once from src/styles.scss.
+@mixin emit-root-tokens {
+  :root {
+  color-scheme: dark;
+
+  // Brand Palette
+  --dk-color-deep-space: #{$color-deep-space};
+  --dk-color-cosmic-navy: #{$color-cosmic-navy};
+  --dk-color-electric-violet: #{$color-electric-violet};
+  --dk-color-neon-blue: #{$color-neon-blue};
+  --dk-color-soft-lavender: #{$color-soft-lavender};
+  --dk-color-starlight: #{$color-starlight};
+
+  // Backgrounds & Surfaces
+  --dk-bg-primary: #{$color-bg-primary};
+  --dk-bg-secondary: #{$color-bg-secondary};
+  --dk-bg-elevated: #{$color-bg-elevated};
+  --dk-bg-surface-hover: #{$color-bg-surface-hover};
+  --dk-surface-glass: #{$color-surface-glass};
+  --dk-surface-glass-light: #{$color-surface-glass-light};
+  --dk-surface-glass-strong: #{$color-surface-glass-strong};
+  --dk-surface-glass-hover: #{$color-surface-glass-hover};
+  --dk-surface-glass-highlight: #{$color-surface-glass-highlight};
+
+  // Text Colors
+  --dk-text-primary: #{$color-text-primary};
+  --dk-text-secondary: #{$color-text-secondary};
+  --dk-text-muted: #{$color-text-muted};
+  --dk-text-accent: #{$color-text-accent};
+  --dk-text-highlight: #{$color-text-highlight};
+  --dk-text-inverse: #{$color-text-inverse};
+
+  // Accent & Interactive Colors
+  --dk-accent-primary: #{$color-accent-primary};
+  --dk-accent-primary-hover: #{$color-accent-primary-hover};
+  --dk-accent-primary-active: #{$color-accent-primary-active};
+  --dk-accent-secondary: #{$color-accent-secondary};
+  --dk-accent-secondary-hover: #{$color-accent-secondary-hover};
+  --dk-accent-tertiary: #{$color-accent-tertiary};
+  --dk-interactive-hover: #{$color-interactive-hover};
+  --dk-interactive-active: #{$color-interactive-active};
+  --dk-disabled-bg: #{$color-interactive-disabled-bg};
+  --dk-disabled-text: #{$color-interactive-disabled-text};
+
+  // Borders
+  --dk-border-subtle: #{$color-border-subtle};
+  --dk-border-default: #{$color-border-default};
+  --dk-border-strong: #{$color-border-strong};
+  --dk-border-glass: #{$color-border-glass};
+  --dk-border-violet: #{$color-border-violet};
+  --dk-border-blue: #{$color-border-blue};
+
+  // Focus Indicators
+  --dk-focus-color: #{$color-focus-ring};
+  --dk-focus-width: #{$color-focus-width};
+  --dk-focus-offset: #{$color-focus-offset};
+
+  // Gradients
+  --dk-gradient-accent: #{$gradient-accent};
+  --dk-gradient-accent-soft: #{$gradient-accent-soft};
+  --dk-gradient-text-display: #{$gradient-text-display};
+  --dk-gradient-text-accent: #{$gradient-text-accent};
+  --dk-gradient-border-glow: #{$gradient-border-glow};
+  --dk-gradient-glass-sheen: #{$gradient-glass-sheen};
+  --dk-gradient-ambient-violet: #{$gradient-ambient-violet};
+  --dk-gradient-ambient-blue: #{$gradient-ambient-blue};
+
+  // Shadows, Glows & Blur
+  --dk-shadow-sm: #{$shadow-sm};
+  --dk-shadow-md: #{$shadow-md};
+  --dk-shadow-lg: #{$shadow-lg};
+  --dk-shadow-glass: #{$shadow-glass};
+  --dk-glow-violet: #{$glow-violet};
+  --dk-glow-violet-strong: #{$glow-violet-strong};
+  --dk-glow-blue: #{$glow-blue};
+  --dk-glow-subtle: #{$glow-subtle};
+  --dk-glow-focus: #{$glow-focus};
+  --dk-blur-sm: #{$blur-sm};
+  --dk-blur-md: #{$blur-md};
+  --dk-blur-lg: #{$blur-lg};
+
+  // Typography
+  --dk-font-display: #{$font-family-display};
+  --dk-font-sans: #{$font-family-sans};
+  --dk-font-mono: #{$font-family-mono};
+
+  --dk-text-xs: #{$font-size-xs};
+  --dk-text-sm: #{$font-size-sm};
+  --dk-text-base: #{$font-size-base};
+  --dk-text-lg: #{$font-size-lg};
+  --dk-text-xl: #{$font-size-xl};
+  --dk-text-2xl: #{$font-size-2xl};
+  --dk-text-3xl: #{$font-size-3xl};
+  --dk-text-display: #{$font-size-display};
+  --dk-text-hero: #{$font-size-hero};
+
+  // Spacing & Layout
+  --dk-space-1: #{$space-1};
+  --dk-space-2: #{$space-2};
+  --dk-space-3: #{$space-3};
+  --dk-space-4: #{$space-4};
+  --dk-space-5: #{$space-5};
+  --dk-space-6: #{$space-6};
+  --dk-space-8: #{$space-8};
+  --dk-space-10: #{$space-10};
+  --dk-space-12: #{$space-12};
+  --dk-space-16: #{$space-16};
+  --dk-space-20: #{$space-20};
+  --dk-space-24: #{$space-24};
+  --dk-space-32: #{$space-32};
+
+  --dk-section-space-sm: #{$section-space-sm};
+  --dk-section-space-md: #{$section-space-md};
+  --dk-section-space-lg: #{$section-space-lg};
+
+  --dk-container-narrow: #{$container-narrow};
+  --dk-container-max: #{$container-max-width};
+  --dk-container-wide: #{$container-wide};
+
+  // Radii
+  --dk-radius-xs: #{$radius-xs};
+  --dk-radius-sm: #{$radius-sm};
+  --dk-radius-md: #{$radius-md};
+  --dk-radius-lg: #{$radius-lg};
+  --dk-radius-xl: #{$radius-xl};
+  --dk-radius-2xl: #{$radius-2xl};
+  --dk-radius-full: #{$radius-full};
+
+  // Z-Index
+  --dk-z-ambient: #{$z-ambient};
+  --dk-z-canvas: #{$z-canvas};
+  --dk-z-base: #{$z-base};
+  --dk-z-sticky: #{$z-sticky};
+  --dk-z-header: #{$z-header};
+  --dk-z-overlay: #{$z-overlay};
+  --dk-z-modal: #{$z-modal};
+  --dk-z-tooltip: #{$z-tooltip};
+
+  // Motion
+  --dk-duration-instant: #{$duration-instant};
+  --dk-duration-fast: #{$duration-fast};
+  --dk-duration-base: #{$duration-base};
+  --dk-duration-slow: #{$duration-slow};
+  --dk-duration-cinematic: #{$duration-cinematic};
+  --dk-ease-standard: #{$ease-standard};
+  --dk-ease-expo-out: #{$ease-expo-out};
+  --dk-ease-smooth: #{$ease-smooth};
+  --dk-ease-spring: #{$ease-spring};
+  }
+}

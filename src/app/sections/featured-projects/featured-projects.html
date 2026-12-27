@@ -1,0 +1,35 @@
+<section id="projects" class="dk-section dk-ambient-bg" aria-labelledby="projects-title">
+  <div class="dk-container">
+    <header class="section-header">
+      <p class="dk-section-label">Featured Projects</p>
+      <h2 id="projects-title" class="text-heading">Selected Product &amp; Web Experience Work</h2>
+      <p class="text-muted section-header__subtitle">
+        A preview of key products I have contributed to. Detailed case studies and project
+        explorations will be added inside DKVERSE.
+      </p>
+    </header>
+
+    <div class="projects-grid">
+      @for (project of projects; track project.id) {
+        <article class="dk-glass-panel project-card" [attr.data-accent]="project.accent">
+          <div class="project-card__banner" aria-hidden="true">
+            <span class="project-card__index">{{ project.index }}</span>
+            <div class="project-card__orb"></div>
+          </div>
+
+          <div class="project-card__body">
+            <p class="project-card__domain">{{ project.domain }}</p>
+            <h3 class="project-card__title">{{ project.title }}</h3>
+            <p class="project-card__description">{{ project.description }}</p>
+
+            <ul class="project-card__tags" aria-label="Project focus areas">
+              @for (tag of project.focus; track tag) {
+                <li class="project-card__tag">{{ tag }}</li>
+              }
+            </ul>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>

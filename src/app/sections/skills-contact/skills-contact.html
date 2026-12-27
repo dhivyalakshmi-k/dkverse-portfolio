@@ -1,0 +1,58 @@
+<section id="skills" class="dk-section section-surface" aria-labelledby="skills-title">
+  <div class="dk-container">
+    <header class="section-header">
+      <p class="dk-section-label">05 // Design Laboratory</p>
+      <h2 id="skills-title" class="text-heading">Technology Stack &amp; Tools</h2>
+      <p class="text-muted text-body-lg">
+        Core disciplines and tools powering my design and development workflow.
+      </p>
+    </header>
+
+    <div class="skills-grid">
+      @for (group of skillGroups; track group.category) {
+        <div class="dk-glass-panel dk-stack">
+          <h3 class="skill-card__category">{{ group.category }}</h3>
+          <ul class="skill-list">
+            @for (skill of group.items; track skill) {
+              <li>{{ skill }}</li>
+            }
+          </ul>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<footer id="contact" class="dk-section dk-section--compact" aria-labelledby="contact-title">
+  <div class="dk-container">
+    <div class="dk-glass-panel dk-glow-border contact-panel">
+      <div class="dk-stack contact-panel__copy">
+        <p class="dk-section-label">06 // Next Chapter</p>
+        <h2 id="contact-title" class="text-heading">Let's Connect</h2>
+        <p class="text-muted">
+          Explore my professional background or reach out through LinkedIn and GitHub. A
+          downloadable resume will be available here once published.
+        </p>
+      </div>
+
+      <div class="dk-cluster">
+        @for (social of socialLinks; track social.label) {
+          <a
+            class="dk-btn dk-btn--glass"
+            [href]="social.url"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span>{{ social.label }}</span>
+            <span aria-hidden="true">&#8599;</span>
+          </a>
+        }
+      </div>
+    </div>
+
+    <div class="footer-meta">
+      <p class="footer-meta__brand">DKVERSE — Designing with empathy. Developing with purpose.</p>
+      <p>&copy; {{ currentYear }} Dhivyalakshmi Karthikeyan</p>
+    </div>
+  </div>
+</footer>

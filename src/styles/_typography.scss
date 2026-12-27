@@ -1,0 +1,132 @@
+// ==========================================================================
+// Typography — DKVERSE
+// ==========================================================================
+@use 'tokens' as *;
+@use 'mixins' as *;
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--dk-font-display);
+  color: var(--dk-text-primary);
+  line-height: $line-height-tight;
+  letter-spacing: $letter-spacing-tight;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+code,
+pre,
+kbd,
+samp {
+  font-family: var(--dk-font-mono);
+}
+
+// Responsive Display & Content Scales
+.text-hero {
+  font-family: var(--dk-font-display);
+  font-size: var(--dk-text-hero);
+  font-weight: $font-weight-bold;
+  line-height: $line-height-none;
+  letter-spacing: $letter-spacing-tighter;
+}
+
+.text-display {
+  font-family: var(--dk-font-display);
+  font-size: var(--dk-text-display);
+  font-weight: $font-weight-bold;
+  line-height: 1.03;
+  letter-spacing: $letter-spacing-tighter;
+}
+
+.text-heading {
+  font-family: var(--dk-font-display);
+  font-size: var(--dk-text-3xl);
+  font-weight: $font-weight-semibold;
+  line-height: $line-height-tight;
+  letter-spacing: $letter-spacing-tight;
+}
+
+.text-subheading {
+  font-family: var(--dk-font-display);
+  font-size: var(--dk-text-2xl);
+  font-weight: $font-weight-medium;
+  line-height: $line-height-snug;
+}
+
+.text-body-lg {
+  font-size: var(--dk-text-lg);
+  line-height: $line-height-relaxed;
+}
+
+.text-body {
+  font-size: var(--dk-text-base);
+  line-height: $line-height-normal;
+}
+
+.text-caption {
+  font-size: var(--dk-text-sm);
+  line-height: $line-height-normal;
+  color: var(--dk-text-muted);
+}
+
+.text-mono {
+  font-family: var(--dk-font-mono);
+  font-size: var(--dk-text-xs);
+  letter-spacing: $letter-spacing-wider;
+  text-transform: uppercase;
+}
+
+// Semantic Text Colors
+.text-muted {
+  color: var(--dk-text-secondary);
+}
+
+.text-subtle {
+  color: var(--dk-text-muted);
+}
+
+.text-accent {
+  color: var(--dk-text-highlight);
+}
+
+.text-lavender {
+  color: var(--dk-text-accent);
+}
+
+// Gradient Text Variants
+.dk-gradient-text {
+  @include text-gradient(var(--dk-gradient-text-display));
+}
+
+.dk-gradient-text--accent {
+  @include text-gradient(var(--dk-gradient-text-accent));
+}
+
+// Technical Section Label (e.g., 01 // ORIGIN)
+.dk-section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-2;
+  color: var(--dk-text-accent);
+  font-family: var(--dk-font-mono);
+  font-size: var(--dk-text-xs);
+  font-weight: $font-weight-medium;
+  line-height: $line-height-none;
+  letter-spacing: $letter-spacing-widest;
+  text-transform: uppercase;
+
+  &::before {
+    content: '';
+    width: 1.25rem;
+    height: 1px;
+    background: var(--dk-gradient-accent);
+    opacity: 0.85;
+  }
+}

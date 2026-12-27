@@ -1,0 +1,134 @@
+<main id="main-content" class="landing">
+  <!-- 1. Hero — Cinematic Floating-Island Cosmic Atmosphere -->
+  <section id="top" class="hero" aria-labelledby="hero-title">
+    <div class="hero__backdrop" aria-hidden="true">
+      <div class="hero__nebula"></div>
+      <div class="hero__stars"></div>
+      <div class="hero__orbit hero__orbit--outer"></div>
+      <div class="hero__orbit hero__orbit--inner"></div>
+
+      <svg
+        class="hero__landscape"
+        viewBox="0 0 1440 620"
+        preserveAspectRatio="xMidYMax slice"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <defs>
+          <linearGradient id="dk-island-top" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#28315A" />
+            <stop offset="100%" stop-color="#11162B" />
+          </linearGradient>
+          <linearGradient id="dk-island-rock" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#141A30" />
+            <stop offset="100%" stop-color="#080A12" />
+          </linearGradient>
+          <linearGradient id="dk-rim-violet" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0" />
+            <stop offset="50%" stop-color="#C4B5FD" stop-opacity="0.7" />
+            <stop offset="100%" stop-color="#38BDF8" stop-opacity="0" />
+          </linearGradient>
+          <linearGradient id="dk-rim-blue" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#38BDF8" stop-opacity="0" />
+            <stop offset="50%" stop-color="#38BDF8" stop-opacity="0.55" />
+            <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0" />
+          </linearGradient>
+          <radialGradient id="dk-horizon-glow" cx="50%" cy="68%" r="48%">
+            <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.28" />
+            <stop offset="55%" stop-color="#38BDF8" stop-opacity="0.1" />
+            <stop offset="100%" stop-color="#080A12" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+
+        <rect width="1440" height="620" fill="url(#dk-horizon-glow)" />
+
+        <g opacity="0.78">
+          <path d="M90 315 C140 282 225 278 292 308 L268 326 L112 326 Z" fill="url(#dk-island-top)" />
+          <path d="M112 326 L268 326 L236 372 L195 398 L168 368 L138 354 Z" fill="url(#dk-island-rock)" />
+          <path d="M108 310 C158 282 228 282 280 308" stroke="url(#dk-rim-violet)" stroke-width="2" />
+        </g>
+
+        <g opacity="0.74">
+          <path d="M1135 280 C1195 248 1288 244 1362 276 L1338 296 L1158 296 Z" fill="url(#dk-island-top)" />
+          <path d="M1158 296 L1338 296 L1306 346 L1258 378 L1220 338 L1182 324 Z" fill="url(#dk-island-rock)" />
+          <path d="M1152 276 C1208 246 1290 246 1348 274" stroke="url(#dk-rim-blue)" stroke-width="2" />
+        </g>
+
+        <path d="M350 225 L382 214 L402 228 L374 246 Z" fill="#18203B" opacity="0.75" />
+        <path d="M1025 204 L1056 192 L1076 206 L1048 228 Z" fill="#18203B" opacity="0.7" />
+        <path d="M460 398 L480 390 L492 400 L474 414 Z" fill="#18203B" opacity="0.55" />
+
+        <g>
+          <ellipse cx="720" cy="412" rx="340" ry="28" fill="#080A12" opacity="0.45" />
+          <path d="M368 418 C435 362 560 338 720 338 C880 338 1005 362 1072 418 L1026 436 L414 436 Z" fill="url(#dk-island-top)" />
+          <path d="M414 436 L1026 436 L948 498 L874 522 L812 564 L734 602 L684 552 L612 536 L544 488 L470 472 Z" fill="url(#dk-island-rock)" />
+          <path d="M548 358 L612 318 L660 342 L724 298 L784 338 L836 316 L898 356" stroke="url(#dk-rim-violet)" stroke-width="2" fill="rgba(20, 26, 48, 0.55)" />
+          <path d="M396 408 C472 356 588 338 720 338 C852 338 968 356 1044 408" stroke="url(#dk-rim-blue)" stroke-width="2" />
+        </g>
+
+        <path d="M0 540 Q360 495 720 538 T1440 528 L1440 620 L0 620 Z" fill="#080A12" opacity="0.88" />
+      </svg>
+
+      <div class="hero__overlay"></div>
+    </div>
+
+    <div class="dk-container hero__content">
+      <p class="dk-tech-label hero__reveal hero__reveal--1">
+        <span class="hero__eyebrow-dot" aria-hidden="true"></span>
+        THE PORTFOLIO UNIVERSE
+      </p>
+
+      <h1 id="hero-title" class="text-hero dk-gradient-text hero__title hero__reveal hero__reveal--2">
+        DKVERSE
+      </h1>
+
+      <p class="hero__tagline hero__reveal hero__reveal--3">
+        Designing with empathy. Developing with purpose.
+      </p>
+
+      <p class="hero__role hero__reveal hero__reveal--4">
+        UI/UX Designer &amp; Front-End Developer
+      </p>
+
+      <div class="hero__actions hero__reveal hero__reveal--5">
+        <a
+          class="dk-btn dk-btn--primary dk-btn--lg hero__cta"
+          href="#universe"
+          (click)="scrollToSection($event, 'universe')"
+        >
+          Enter the Universe
+          <span aria-hidden="true">&rarr;</span>
+        </a>
+
+        <a
+          class="dk-btn dk-btn--glass dk-btn--lg hero__cta"
+          href="#projects"
+          (click)="scrollToSection($event, 'projects')"
+        >
+          View Portfolio
+        </a>
+      </div>
+    </div>
+
+    <a
+      class="hero__scroll-hint"
+      href="#universe"
+      aria-label="Scroll to Universe Overview"
+      (click)="scrollToSection($event, 'universe')"
+    >
+      <span class="hero__scroll-line" aria-hidden="true"></span>
+    </a>
+  </section>
+
+  <!-- 2. Universe Overview -->
+  <app-universe-overview />
+
+  <!-- 3. About -->
+  <app-profile-sections />
+
+  <!-- 4. Featured Projects -->
+  <app-featured-projects />
+
+  <!-- 5. Skills & 6. Contact -->
+  <app-skills-contact />
+</main>
